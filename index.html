@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="PFFP — Prize, Faith, Fitness, Perseverance. A philosophy for pursuing meaningful goals while enjoying the journey.">
+  <title>PFFP — The Art of the Journey</title>
+  <style>
+    :root {
+      --ink: #000000;
+      --muted: #64727c;
+      --paper: #FAFAFA;
+      --white: #FFFFFF;
+      --navy: #000000;
+      --gold: #007FFF;
+      --line: rgba(0,0,0,.13);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Calibri, "Segoe UI", sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:22px 0; color:#FFFFFF; }
+    .brand { font-weight:800; letter-spacing:.18em; font-size: .9rem; }
+    .nav-links { display:flex; gap:26px; font-size:.86rem; color:rgba(255,255,255,.78); }
+    .hero { background: var(--navy); color:#FFFFFF; overflow:hidden; position:relative; }
+    .hero:after { content:""; position:absolute; width:620px; height:620px; border:1px solid rgba(0,127,255,.22); border-radius:50%; right:-150px; top:70px; box-shadow:0 0 0 55px rgba(0,127,255,.05), 0 0 0 110px rgba(0,127,255,.035); pointer-events:none; }
+    .hero-inner { position:relative; z-index:1; padding:90px 0 112px; max-width:790px; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.2em; font-size:.72rem; font-weight:700; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font: 500 clamp(3.3rem, 9vw, 7rem)/.98 "Google Sans", "Product Sans", Arial, sans-serif; letter-spacing:-.055em; margin:24px 0; }
+    h1 em { color:var(--gold); font-style:normal; }
+    .hero-copy { max-width:590px; color:rgba(255,255,255,.78); font-size:1.13rem; }
+    .hero-actions { display:flex; align-items:center; gap:22px; margin-top:34px; flex-wrap:wrap; }
+    .button { display:inline-block; background:var(--gold); color:#000000; padding:13px 20px; border-radius:2px; font-weight:750; font-size:.88rem; }
+    .text-link { color:#FFFFFF; border-bottom:1px solid rgba(255,255,255,.5); padding-bottom:4px; font-size:.9rem; }
+    .hero-note { margin-top:62px; color:rgba(255,255,255,.5); font-size:.78rem; letter-spacing:.08em; }
+    section { padding:92px 0; }
+    .section-kicker { color:#007FFF; text-transform:uppercase; letter-spacing:.18em; font-size:.7rem; font-weight:800; }
+    h2 { font:500 clamp(2.3rem,5vw,4rem)/1.08 "Trebuchet MS", sans-serif; letter-spacing:-.04em; max-width:740px; margin:14px 0 20px; }
+    .lead { max-width:690px; color:var(--muted); font-size:1.08rem; }
+    .principles { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:44px; }
+    .principle { background:var(--white); border:1px solid var(--line); padding:30px; min-height:255px; position:relative; }
+    .principle-top { display:flex; align-items:center; justify-content:space-between; }
+    .letter { font:500 3.5rem/1 "Trebuchet MS", sans-serif; color:var(--accent); }
+    .number { color:#777777; font-size:.75rem; letter-spacing:.12em; }
+    .principle h3 { font:500 1.7rem "Trebuchet MS", sans-serif; margin:22px 0 9px; }
+    .principle p { color:var(--muted); margin:0; max-width:420px; }
+    .micro { margin-top:20px; color:var(--ink); font-size:.83rem; font-weight:700; }
+    .prize { --accent:#007FFF; } .faith { --accent:#007FFF; }
+    .fitness { --accent:#C3B091; } .perseverance { --accent:#000000; }
+    .dark-section { background:#F0E68C; }
+    .path-layout { display:grid; grid-template-columns: .9fr 1.1fr; gap:70px; align-items:center; margin-top:38px; }
+    .path-copy p { color:var(--muted); }
+    .path-card { background:var(--navy); color:#FFFFFF; padding:34px; }
+    .path-labels { display:flex; justify-content:space-between; align-items:center; font-size:.78rem; color:rgba(255,255,255,.68); }
+    .path-labels strong { color:var(--gold); font-size:.9rem; }
+    .paths { position:relative; height:190px; margin:16px 0 20px; }
+    .paths svg { width:100%; height:100%; overflow:visible; }
+    .path-caption { color:rgba(255,255,255,.68); font-size:.86rem; margin:0; }
+    blockquote { margin:0; padding:0 0 0 25px; border-left:3px solid var(--gold); font:italic 1.55rem/1.45 "Trebuchet MS", sans-serif; max-width:720px; }
+    .quote-by { color:var(--muted); font: .8rem var(--sans); margin:18px 0 0 28px; }
+    .practice-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:38px; }
+    .practice { border-top:2px solid var(--gold); padding-top:17px; }
+    .practice b { display:block; margin-bottom:7px; }
+    .practice span { color:var(--muted); font-size:.9rem; }
+    .note { background:var(--white); border:1px solid var(--line); padding:25px 28px; margin-top:42px; color:var(--muted); font-size:.93rem; }
+    .note strong { color:var(--ink); }
+    .closing { background:var(--navy); color:#FFFFFF; text-align:center; padding:100px 0; }
+    .closing h2 { margin-left:auto; margin-right:auto; }
+    .closing p { color:rgba(255,255,255,.75); max-width:590px; margin:0 auto; }
+    footer { background:var(--navy); color:rgba(255,255,255,.55); border-top:1px solid rgba(255,255,255,.16); padding:22px 0; font-size:.78rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    @media (max-width:720px) {
+      .nav-links { display:none; }
+      .hero-inner { padding:72px 0 85px; }
+      section { padding:70px 0; }
+      .principles { grid-template-columns:1fr; }
+      .path-layout { grid-template-columns:1fr; gap:28px; }
+      .practice-grid { grid-template-columns:1fr 1fr; row-gap:26px; }
+      .principle { min-height:unset; }
+    }
+    @media (max-width:420px) {
+      .wrap { width:min(100% - 32px, 1120px); }
+      .practice-grid { grid-template-columns:1fr; }
+      .hero-actions { align-items:flex-start; flex-direction:column; }
+    }
+  
+/* Rounded, raised gradient buttons */
+button, .button, a.button, .btn, [role="button"] {
+  border: 1px solid rgba(255,255,255,.42);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #35a0ff 0%, #007fff 52%, #0064cc 100%);
+  color: #fff;
+  padding: .78rem 1.35rem;
+  box-shadow: 0 5px 0 #004f9f, 0 9px 18px rgba(0, 80, 160, .22),
+              inset 0 1px 0 rgba(255,255,255,.35);
+  text-decoration: none;
+  transform: translateY(0);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  cursor: pointer;
+}
+button:hover, .button:hover, a.button:hover, .btn:hover, [role="button"]:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #004f9f, 0 12px 22px rgba(0, 80, 160, .25),
+              inset 0 1px 0 rgba(255,255,255,.4);
+}
+button:active, .button:active, a.button:active, .btn:active, [role="button"]:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #004f9f, 0 4px 10px rgba(0, 80, 160, .18),
+              inset 0 1px 0 rgba(255,255,255,.25);
+}
+button:focus-visible, .button:focus-visible, a.button:focus-visible, .btn:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid rgba(0,127,255,.35);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .button, a.button, .btn, [role="button"] { transition: none; }
+}
+
+
+/* Clean section surfaces: no khaki fills */
+section, .section, .content-section {
+  background-color: #FAFAFA;
+}
+section:nth-of-type(even), .section:nth-of-type(even), .content-section:nth-of-type(even) {
+  background-color: #FFFFFF;
+}
+
+/* Raised cards */
+.card, .principle-card, .feature-card, .prompt-card, .path-card {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F8F8F8 100%);
+  border: 1px solid rgba(0, 127, 255, .12);
+  border-radius: 18px;
+  box-shadow: 0 7px 18px rgba(0, 0, 0, .09),
+              0 2px 5px rgba(0, 0, 0, .045),
+              inset 0 1px 0 rgba(255, 255, 255, .95);
+  transform: translateY(0);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover, .principle-card:hover, .feature-card:hover,
+.prompt-card:hover, .path-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .12),
+              0 3px 8px rgba(0, 0, 0, .05),
+              inset 0 1px 0 rgba(255, 255, 255, .98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .principle-card, .feature-card, .prompt-card, .path-card {
+    transition: none;
+  }
+}
+
+
+/* Journey diagram: clear endpoints, visible route markers and callouts */
+.dark-section { background: #FAFAFA !important; }
+.path-card {
+  background: linear-gradient(145deg, #FFFFFF, #F8F8F8) !important;
+  color: #000000 !important;
+  border: 1px solid rgba(0,127,255,.14);
+  border-radius: 22px;
+  padding: 28px !important;
+  box-shadow: 0 9px 22px rgba(0,0,0,.10), 0 2px 5px rgba(0,0,0,.04);
+}
+.paths { height: auto; margin: 0 0 12px; }
+.paths svg { display: block; width: 100%; height: auto; overflow: visible; }
+.endpoint-label {
+  fill: #007FFF;
+  font: 700 15px Calibri, sans-serif;
+  letter-spacing: .7px;
+}
+.route {
+  fill: none;
+  stroke: #007FFF;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.route-gold { stroke: #C3B091; stroke-width: 3.2; }
+.route-soft { opacity: .62; }
+.endpoint { fill: #007FFF; }
+.position-dot { fill: #C3B091; stroke: #007FFF; stroke-width: 3.5; }
+.callout-line { fill: none; stroke: #007FFF; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.callout-text {
+  fill: #000000;
+  font: 700 13px Calibri, sans-serif;
+}
+.path-caption { color: #555555 !important; font-size: .9rem; margin: 0; }
+@media (max-width: 600px) {
+  .path-card { padding: 16px !important; }
+  .callout-text { font-size: 12px; }
+}
+
+
+/* Alternating Azure and Black raised principle cards */
+.principle,
+.principle.prize,
+.principle.faith,
+.principle.fitness,
+.principle.perseverance {
+  border: 1px solid rgba(0, 0, 0, .16) !important;
+  border-radius: 20px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .10),
+              0 1px 4px rgba(0, 0, 0, .045),
+              inset 0 1px 0 rgba(255, 255, 255, .22);
+  transform: translateY(0);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.principle:nth-child(odd) {
+  background: linear-gradient(145deg, #66B5FF 0%, #007FFF 100%) !important;
+  color: #000000 !important;
+}
+.principle:nth-child(even) {
+  background: linear-gradient(145deg, #303030 0%, #000000 100%) !important;
+  color: #FFFFFF !important;
+}
+.principle:nth-child(odd) .letter,
+.principle:nth-child(odd) .number,
+.principle:nth-child(odd) h3,
+.principle:nth-child(odd) p,
+.principle:nth-child(odd) .micro {
+  color: #000000 !important;
+}
+.principle:nth-child(even) .letter,
+.principle:nth-child(even) .number,
+.principle:nth-child(even) h3,
+.principle:nth-child(even) p,
+.principle:nth-child(even) .micro {
+  color: #FFFFFF !important;
+}
+.principle:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .12),
+              0 2px 6px rgba(0, 0, 0, .055),
+              inset 0 1px 0 rgba(255, 255, 255, .24);
+}
+@media (prefers-reduced-motion: reduce) {
+  .principle { transition: none; }
+}
+
+</style>
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="#top">PFFP</a>
+        <div class="nav-links">
+          <a href="#principles">The four principles</a>
+          <a href="#journey">The journey</a>
+          <a href="#practice">Put it into practice</a>
+        </div>
+      </nav>
+      <div class="hero-inner">
+        <div class="eyebrow">A philosophy for living</div>
+        <h1>Know your prize.<br><em>Enjoy the journey.</em></h1>
+        <p class="hero-copy">A simple framework for pursuing what matters without losing yourself along the way: Prize, Faith, Fitness and Perseverance.</p>
+        <div class="hero-actions">
+          <a class="button" href="#principles">Explore PFFP</a>
+          <a class="text-link" href="#journey">The path is yours to shape ↓</a>
+        </div>
+        <div class="hero-note">BE CLEAR ABOUT THE DESTINATION. STAY FLEXIBLE ABOUT THE ROUTE.</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="principles">
+      <div class="wrap">
+        <div class="section-kicker">The framework</div>
+        <h2>Four principles.<br>One way of moving through life.</h2>
+        <p class="lead">The goal matters. So does the person pursuing it. PFFP brings ambition and wellbeing into the same picture.</p>
+        <div class="principles">
+          <article class="principle prize">
+            <div class="principle-top"><span class="letter">P</span><span class="number">01 / PRIZE</span></div>
+            <h3>Know what you want.</h3>
+            <p>Your destination. Your desire. The meaningful goal that gives your effort a direction.</p>
+            <div class="micro">Without a prize, movement has no direction.</div>
+          </article>
+          <article class="principle faith">
+            <div class="principle-top"><span class="letter">F</span><span class="number">02 / FAITH</span></div>
+            <h3>Believe you can get there.</h3>
+            <p>Keep the possibility of achievement alive, even when today's circumstances look different from the future you imagine.</p>
+            <div class="micro">Faith gives you courage to continue.</div>
+          </article>
+          <article class="principle fitness">
+            <div class="principle-top"><span class="letter">F</span><span class="number">03 / FITNESS</span></div>
+            <h3>Preserve the player.</h3>
+            <p>Look after your physical health, mental wellbeing, relationships, rest and recreation. You are part of the goal.</p>
+            <div class="micro">The journey must be sustainable.</div>
+          </article>
+          <article class="principle perseverance">
+            <div class="principle-top"><span class="letter">P</span><span class="number">04 / PERSEVERANCE</span></div>
+            <h3>Keep taking the next step.</h3>
+            <p>Take deliberate action consistently. One small step is still progress when it points in the right direction.</p>
+            <div class="micro">Progress can be small. Keep it intentional.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-section" id="journey">
+      <div class="wrap">
+        <div class="section-kicker">The journey</div>
+        <h2>Be relentless about the destination. Be flexible about the route.</h2>
+        <div class="path-layout">
+          <div class="path-copy">
+            <p>Life rarely gives us one straight road from Point A to Point B. There may be detours, unexpected opportunities, setbacks and lessons we could not have planned for.</p>
+            <p>You do not have to know every turn in advance. Keep your prize in view, learn from the path you are on, and adjust your choices when you need to.</p>
+            <p>A previous choice does not have to dictate every choice that follows. You can pause, reconsider and begin moving in a better direction.</p>
+          </div>
+          <div class="path-card" role="img" aria-label="Several possible routes lead from Point A to Point B. Three marked positions show where you might be along the journey.">
+            <div class="paths">
+              <svg viewBox="0 0 640 270" role="img" aria-labelledby="journey-title journey-desc" xmlns="http://www.w3.org/2000/svg">
+                <title id="journey-title">Many routes from Point A to Point B</title>
+                <desc id="journey-desc">Four possible paths connect the starting point A to the prize at B. Three dots on the paths are labelled You might be here.</desc>
+
+                <text x="60" y="24" text-anchor="middle" class="endpoint-label">POINT A</text>
+                <text x="580" y="24" text-anchor="middle" class="endpoint-label">POINT B · YOUR PRIZE</text>
+
+                <path d="M60 140 C170 140 155 55 285 62 S455 140 580 140" class="route route-gold"/>
+                <path d="M60 140 C165 140 190 100 300 115 S470 140 580 140" class="route"/>
+                <path d="M60 140 C170 140 195 185 310 168 S470 140 580 140" class="route route-soft"/>
+                <path d="M60 140 C165 140 160 235 300 220 S470 140 580 140" class="route route-soft"/>
+
+                <circle cx="60" cy="140" r="9" class="endpoint"/>
+                <circle cx="580" cy="140" r="11" class="endpoint"/>
+
+                <circle cx="215" cy="88" r="6" class="position-dot"/>
+                <path d="M215 82 L215 53 L174 53" class="callout-line"/>
+                <text x="169" y="48" text-anchor="end" class="callout-text">You might be here</text>
+
+                <circle cx="365" cy="158" r="6" class="position-dot"/>
+                <path d="M365 164 L365 192 L405 192" class="callout-line"/>
+                <text x="411" y="197" class="callout-text">You might be here</text>
+
+                <circle cx="445" cy="137" r="6" class="position-dot"/>
+                <path d="M445 131 L445 83 L480 83" class="callout-line"/>
+                <text x="486" y="88" class="callout-text">You might be here</text>
+              </svg>
+            </div>
+            <p class="path-caption">You may be at any point along the journey. Your next choice can move you towards the prize.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-kicker">A guiding thought</div>
+        <blockquote>“You don't need to control every event. You need to remain an active participant in your journey.”</blockquote>
+        <p class="quote-by">A thought at the heart of PFFP</p>
+      </div>
+    </section>
+
+    <section class="dark-section" id="practice">
+      <div class="wrap">
+        <div class="section-kicker">Make it practical</div>
+        <h2>A daily way to live the philosophy.</h2>
+        <p class="lead">PFFP is not a demand to be productive every waking moment. It is a reminder to keep your direction, belief, wellbeing and actions in balance.</p>
+        <div class="practice-grid">
+          <div class="practice"><b>Prize</b><span>Can I clearly name what I am working towards?</span></div>
+          <div class="practice"><b>Faith</b><span>Am I keeping belief alive while staying open to learning?</span></div>
+          <div class="practice"><b>Fitness</b><span>Am I caring for the body and mind carrying me there?</span></div>
+          <div class="practice"><b>Perseverance</b><span>What is one deliberate step I can take today?</span></div>
+        </div>
+        <div class="note"><strong>Remember:</strong> Rest is not automatically a retreat from your goal. Changing strategy is not giving up. And your worth is not measured only by how quickly you arrive.</div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <div class="section-kicker">PFFP</div>
+        <h2>Keep the prize in sight.<br>Keep the player well.<br><em style="color:var(--gold);font-style:normal">Keep going.</em></h2>
+        <p>One step a day is enough to keep a journey moving. Make it a step you choose deliberately.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><span>PFFP — Prize · Faith · Fitness · Perseverance</span><span>A personal philosophy for the journey.</span></div>
+  </footer>
+</body>
+</html>
