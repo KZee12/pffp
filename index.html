@@ -51,7 +51,7 @@
     .principle p { color:var(--muted); margin:0; max-width:420px; }
     .micro { margin-top:20px; color:var(--ink); font-size:.83rem; font-weight:700; }
     .prize { --accent:#007FFF; } .faith { --accent:#007FFF; }
-    .fitness { --accent:#C3B091; } .perseverance { --accent:#000000; }
+    .fitness { --accent:#ff2400; } .perseverance { --accent:#000000; }
     .dark-section { background:#F0E68C; }
     .path-layout { display:grid; grid-template-columns: .9fr 1.1fr; gap:70px; align-items:center; margin-top:38px; }
     .path-copy p { color:var(--muted); }
@@ -179,10 +179,10 @@ section:nth-of-type(even), .section:nth-of-type(even), .content-section:nth-of-t
   stroke-width: 2.6;
   stroke-linecap: round;
 }
-.route-gold { stroke: #C3B091; stroke-width: 3.2; }
+.route-gold { stroke: #ff2400; stroke-width: 3.2; }
 .route-soft { opacity: .62; }
 .endpoint { fill: #007FFF; }
-.position-dot { fill: #C3B091; stroke: #007FFF; stroke-width: 3.5; }
+.position-dot { fill: #ff2400; stroke: #007FFF; stroke-width: 3.5; }
 .callout-line { fill: none; stroke: #007FFF; stroke-width: 1.5; stroke-dasharray: 3 3; }
 .callout-text {
   fill: #000000;
@@ -195,12 +195,8 @@ section:nth-of-type(even), .section:nth-of-type(even), .content-section:nth-of-t
 }
 
 
-/* Alternating Azure and Black raised principle cards */
-.principle,
-.principle.prize,
-.principle.faith,
-.principle.fitness,
-.principle.perseverance {
+/* P cards in Azure; F cards in Black */
+.principle {
   border: 1px solid rgba(0, 0, 0, .16) !important;
   border-radius: 20px;
   box-shadow: 0 5px 18px rgba(0, 0, 0, .10),
@@ -209,26 +205,40 @@ section:nth-of-type(even), .section:nth-of-type(even), .content-section:nth-of-t
   transform: translateY(0);
   transition: transform .2s ease, box-shadow .2s ease;
 }
-.principle:nth-child(odd) {
+/* Prize (P) and Perseverance (P): Azure with black text */
+.principle.prize,
+.principle.perseverance {
   background: linear-gradient(145deg, #66B5FF 0%, #007FFF 100%) !important;
   color: #000000 !important;
 }
-.principle:nth-child(even) {
+.principle.prize .letter,
+.principle.prize .number,
+.principle.prize h3,
+.principle.prize p,
+.principle.prize .micro,
+.principle.perseverance .letter,
+.principle.perseverance .number,
+.principle.perseverance h3,
+.principle.perseverance p,
+.principle.perseverance .micro {
+  color: #000000 !important;
+}
+/* Faith (F) and Fitness (F): Black with white text */
+.principle.faith,
+.principle.fitness {
   background: linear-gradient(145deg, #303030 0%, #000000 100%) !important;
   color: #FFFFFF !important;
 }
-.principle:nth-child(odd) .letter,
-.principle:nth-child(odd) .number,
-.principle:nth-child(odd) h3,
-.principle:nth-child(odd) p,
-.principle:nth-child(odd) .micro {
-  color: #000000 !important;
-}
-.principle:nth-child(even) .letter,
-.principle:nth-child(even) .number,
-.principle:nth-child(even) h3,
-.principle:nth-child(even) p,
-.principle:nth-child(even) .micro {
+.principle.faith .letter,
+.principle.faith .number,
+.principle.faith h3,
+.principle.faith p,
+.principle.faith .micro,
+.principle.fitness .letter,
+.principle.fitness .number,
+.principle.fitness h3,
+.principle.fitness p,
+.principle.fitness .micro {
   color: #FFFFFF !important;
 }
 .principle:hover {
@@ -241,6 +251,7 @@ section:nth-of-type(even), .section:nth-of-type(even), .content-section:nth-of-t
   .principle { transition: none; }
 }
 
+.position-dot { fill: #FFFFFF; stroke: #007FFF; stroke-width: 3.5; }
 </style>
 </head>
 <body>
