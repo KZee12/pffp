@@ -376,6 +376,42 @@ section.tracker-section { background-color: #FFFFFF; }
 @media (max-width: 860px) { .tracker-layout { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .t-bar i, .t-check, .t-box { transition: none; } }
 
+/* Calendar picker: today is baby pink */
+.t-date { position: relative; }
+.t-link, .t-link:hover, .t-link:active {
+  background: none; border: 0; box-shadow: none; transform: none; filter: none; border-radius: 6px;
+  padding: 2px 6px; font: .8rem Calibri, "Segoe UI", sans-serif; color: var(--muted); cursor: pointer;
+}
+.t-link:hover { color: #007FFF; }
+.t-cal {
+  position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 30;
+  width: 310px; max-width: calc(100vw - 32px); background: #FFFFFF; border: 1px solid rgba(0,0,0,.14);
+  border-radius: 16px; padding: 14px; box-shadow: 0 14px 34px rgba(0,0,0,.18), 0 3px 8px rgba(0,0,0,.08);
+}
+.t-cal[hidden] { display: none; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.cal-head strong { font: 700 .95rem Calibri, "Segoe UI", sans-serif; }
+.t-btn.cal-nav, .t-btn.cal-nav:hover, .t-btn.cal-nav:active { width: 32px; height: 32px; padding: 0; font-size: 1.15rem; line-height: 1; }
+.cal-week, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+.cal-week span { font-size: .72rem; color: var(--muted); padding-bottom: 4px; }
+.cal-day, .cal-day:hover, .cal-day:active {
+  position: relative; aspect-ratio: 1; width: 100%; padding: 0; border: 2px solid transparent; border-radius: 10px;
+  background: transparent; color: #000000; box-shadow: none; filter: none; transform: none; font: .88rem Calibri, "Segoe UI", sans-serif;
+}
+.cal-day:hover { background: rgba(0,127,255,.1); }
+.cal-day.has::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: #007FFF; }
+.cal-day.today, .cal-day.today:hover { background: #F4C2C2; }
+.cal-day.sel, .cal-day.sel:hover { background: #007FFF; color: #FFFFFF; }
+.cal-day.sel.has::after { background: #FFFFFF; }
+.cal-day.today.sel, .cal-day.today.sel:hover { background: #007FFF; color: #FFFFFF; border-color: #F4C2C2; }
+.cal-day:disabled, .cal-day:disabled:hover { background: transparent; color: #BBBBBB; cursor: default; }
+.cal-blank { aspect-ratio: 1; }
+.cal-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.cal-key { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--muted); }
+.cal-key i { width: 14px; height: 14px; border-radius: 4px; background: #F4C2C2; display: inline-block; }
+.heat-cell.today { box-shadow: 0 0 0 2px #F4C2C2 !important; border-color: #F4C2C2; }
+.heat-cell.today.sel { outline-color: #000000; }
+
 .hero.compact .hero-inner { padding: 36px 0 72px; }
 .hero.compact h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); }
 </style>
@@ -421,7 +457,20 @@ section.tracker-section { background-color: #FFFFFF; }
               <button type="button" class="t-btn t-icon" id="t-prev" aria-label="Previous day">‹</button>
               <div class="t-date">
                 <strong id="t-date-label">Today</strong>
-                <input type="date" id="t-date-input" aria-label="Choose a date">
+                <button type="button" class="t-link" id="t-date-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="t-cal">Choose date ▾</button>
+                <div class="t-cal" id="t-cal" role="dialog" aria-label="Choose a date" hidden>
+                  <div class="cal-head">
+                    <button type="button" class="t-btn cal-nav" id="cal-prev" aria-label="Previous month">‹</button>
+                    <strong id="cal-title"></strong>
+                    <button type="button" class="t-btn cal-nav" id="cal-next" aria-label="Next month">›</button>
+                  </div>
+                  <div class="cal-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+                  <div class="cal-grid" id="cal-grid"></div>
+                  <div class="cal-foot">
+                    <span class="cal-key"><i></i> Today</span>
+                    <button type="button" class="t-btn" id="cal-today">Go to today</button>
+                  </div>
+                </div>
               </div>
               <button type="button" class="t-btn t-icon" id="t-next" aria-label="Next day">›</button>
             </div>
@@ -494,7 +543,7 @@ section.tracker-section { background-color: #FFFFFF; }
     var sel = keyOf(today());
 
     var $ = function (id) { return document.getElementById(id); };
-    var checksEl = $('t-checks'), stepEl = $('t-step'), dateInput = $('t-date-input');
+    var checksEl = $('t-checks'), stepEl = $('t-step');
 
     PILLARS.forEach(function (p) {
       var label = document.createElement('label');
@@ -529,7 +578,50 @@ section.tracker-section { background-color: #FFFFFF; }
     }
     $('t-prev').addEventListener('click', function () { var d = parseKey(sel); d.setDate(d.getDate() - 1); go(keyOf(d)); });
     $('t-next').addEventListener('click', function () { var d = parseKey(sel); d.setDate(d.getDate() + 1); go(keyOf(d)); });
-    dateInput.addEventListener('change', function () { if (dateInput.value) go(dateInput.value); });
+
+    // Calendar picker (today shown in baby pink)
+    var calEl = $('t-cal'), calBtn = $('t-date-btn'), calGrid = $('cal-grid');
+    var calOpen = false, viewY, viewM;
+    function openCal() {
+      var s = parseKey(sel); viewY = s.getFullYear(); viewM = s.getMonth();
+      calOpen = true; calEl.hidden = false; calBtn.setAttribute('aria-expanded', 'true'); buildCal();
+    }
+    function closeCal(focusBtn) {
+      calOpen = false; calEl.hidden = true; calBtn.setAttribute('aria-expanded', 'false');
+      if (focusBtn) calBtn.focus();
+    }
+    function buildCal() {
+      var t = keyOf(today()), first = new Date(viewY, viewM, 1);
+      $('cal-title').textContent = first.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+      var ty = today().getFullYear(), tm = today().getMonth();
+      $('cal-next').disabled = viewY > ty || (viewY === ty && viewM >= tm);
+      $('cal-next').style.opacity = $('cal-next').disabled ? '.4' : '';
+      calGrid.textContent = '';
+      for (var i = 0; i < first.getDay(); i++) {
+        var blank = document.createElement('span'); blank.className = 'cal-blank'; calGrid.appendChild(blank);
+      }
+      var days = new Date(viewY, viewM + 1, 0).getDate();
+      for (var day = 1; day <= days; day++) {
+        var k = keyOf(new Date(viewY, viewM, day));
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = day;
+        b.className = 'cal-day' + (k === t ? ' today' : '') + (k === sel ? ' sel' : '') + (count(k) > 0 ? ' has' : '');
+        if (k > t) b.disabled = true;
+        b.setAttribute('aria-label', new Date(viewY, viewM, day).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + (k === t ? ' (today)' : ''));
+        if (k === sel) b.setAttribute('aria-current', 'date');
+        (function (kk) { b.addEventListener('click', function () { go(kk); closeCal(true); }); })(k);
+        calGrid.appendChild(b);
+      }
+    }
+    calBtn.addEventListener('click', function () { calOpen ? closeCal(false) : openCal(); });
+    $('cal-prev').addEventListener('click', function () { viewM--; if (viewM < 0) { viewM = 11; viewY--; } buildCal(); });
+    $('cal-next').addEventListener('click', function () { viewM++; if (viewM > 11) { viewM = 0; viewY++; } buildCal(); });
+    $('cal-today').addEventListener('click', function () { go(keyOf(today())); closeCal(true); });
+    document.addEventListener('click', function (e) {
+      if (calOpen && !calEl.contains(e.target) && e.target !== calBtn) closeCal(false);
+    });
+    document.addEventListener('keydown', function (e) { if (calOpen && e.key === 'Escape') closeCal(true); });
 
     var heatEl = $('t-heat');
     function buildHeat() {
@@ -540,7 +632,7 @@ section.tracker-section { background-color: #FFFFFF; }
         var k = keyOf(d), n = count(k);
         var b = document.createElement('button');
         b.type = 'button';
-        b.className = 'heat-cell h' + n + (k === sel ? ' sel' : '');
+        b.className = 'heat-cell h' + n + (k === sel ? ' sel' : '') + (k === keyOf(today()) ? ' today' : '');
         b.title = d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + ': ' + n + '/4';
         b.setAttribute('aria-label', b.title);
         b.setAttribute('aria-pressed', k === sel ? 'true' : 'false');
@@ -568,8 +660,7 @@ section.tracker-section { background-color: #FFFFFF; }
       $('t-date-label').textContent = sel === t
         ? 'Today'
         : parseKey(sel).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-      dateInput.max = t;
-      dateInput.value = sel;
+      if (calOpen) buildCal();
       $('t-next').disabled = sel >= t;
       $('t-next').style.opacity = sel >= t ? '.4' : '';
 
