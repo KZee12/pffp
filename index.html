@@ -296,6 +296,23 @@ section:nth-of-type(even), .section:nth-of-type(even), .content-section:nth-of-t
   .nav-links { width: 100%; flex-wrap: wrap; gap: 12px 18px; }
 }
 
+/* Quote inside the hero circle (same geometry as .hero:after) */
+.hero-orb {
+  position: absolute; right: -150px; top: 70px; width: 620px; height: 620px; margin: 0;
+  display: flex; align-items: center; justify-content: center; z-index: 1;
+}
+.orb-quote { width: 290px; text-align: center; }
+.orb-mark { display: block; font: 500 4rem/.7 Georgia, "Times New Roman", serif; color: var(--gold); margin-bottom: 8px; }
+.orb-quote p { margin: 0 0 18px; font: italic 500 1.28rem/1.45 "Trebuchet MS", sans-serif; letter-spacing: -.01em; color: #FFFFFF; }
+.orb-quote figcaption { color: var(--gold); text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; font-weight: 700; }
+/* Not enough room beside the headline: show the quote under the hero content */
+@media (max-width: 1120px) {
+  .hero-orb { position: relative; right: auto; top: auto; width: min(1120px, calc(100% - 44px)); height: auto; margin: -28px auto 0; padding: 0 0 72px; justify-content: flex-start; }
+  .orb-quote { width: auto; max-width: 520px; text-align: left; padding-left: 22px; border-left: 3px solid var(--gold); }
+  .orb-mark { display: none; }
+}
+@media (max-width: 420px) { .hero-orb { width: calc(100% - 32px); } }
+
 </style>
   <link rel="icon" type="image/png" href="./pffp_logo.png">
 </head>
@@ -329,6 +346,13 @@ section:nth-of-type(even), .section:nth-of-type(even), .content-section:nth-of-t
         <div class="hero-note">BE CLEAR ABOUT THE DESTINATION. STAY FLEXIBLE ABOUT THE ROUTE.</div>
       </div>
     </div>
+    <figure class="hero-orb">
+      <div class="orb-quote">
+        <span class="orb-mark" aria-hidden="true">“</span>
+        <p>You do not rise to the level of your goals, you fall to the level of your systems.</p>
+        <figcaption>— James Clear</figcaption>
+      </div>
+    </figure>
   </header>
 
   <main>
