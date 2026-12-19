@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="PFFP daily tracker — check off Prize, Faith, Fitness and Perseverance each day and watch your attainment build.">
+  <title>PFFP — Daily Tracker</title>
+  <style>
+    :root {
+      --ink: #000000;
+      --muted: #64727c;
+      --paper: #FAFAFA;
+      --white: #FFFFFF;
+      --navy: #000000;
+      --gold: #007FFF;
+      --line: rgba(0,0,0,.13);
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Calibri, "Segoe UI", sans-serif; line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding:22px 0; color:#FFFFFF; }
+    .brand { font-weight:800; letter-spacing:.18em; font-size: .9rem; }
+    .nav-links { display:flex; gap:26px; font-size:.86rem; color:rgba(255,255,255,.78); }
+    .hero { background: var(--navy); color:#FFFFFF; overflow:hidden; position:relative; }
+    .hero:after { content:""; position:absolute; width:620px; height:620px; border:1px solid rgba(0,127,255,.22); border-radius:50%; right:-150px; top:70px; box-shadow:0 0 0 55px rgba(0,127,255,.05), 0 0 0 110px rgba(0,127,255,.035); pointer-events:none; }
+    .hero-inner { position:relative; z-index:1; padding:90px 0 112px; max-width:790px; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.2em; font-size:.72rem; font-weight:700; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font: 500 clamp(3.3rem, 9vw, 7rem)/.98 "Google Sans", "Product Sans", Arial, sans-serif; letter-spacing:-.055em; margin:24px 0; }
+    h1 em { color:var(--gold); font-style:normal; }
+    .hero-copy { max-width:590px; color:rgba(255,255,255,.78); font-size:1.13rem; }
+    .hero-actions { display:flex; align-items:center; gap:22px; margin-top:34px; flex-wrap:wrap; }
+    .button { display:inline-block; background:var(--gold); color:#000000; padding:13px 20px; border-radius:2px; font-weight:750; font-size:.88rem; }
+    .text-link { color:#FFFFFF; border-bottom:1px solid rgba(255,255,255,.5); padding-bottom:4px; font-size:.9rem; }
+    .hero-note { margin-top:62px; color:rgba(255,255,255,.5); font-size:.78rem; letter-spacing:.08em; }
+    section { padding:92px 0; }
+    .section-kicker { color:#007FFF; text-transform:uppercase; letter-spacing:.18em; font-size:.7rem; font-weight:800; }
+    h2 { font:500 clamp(2.3rem,5vw,4rem)/1.08 "Trebuchet MS", sans-serif; letter-spacing:-.04em; max-width:740px; margin:14px 0 20px; }
+    .lead { max-width:690px; color:var(--muted); font-size:1.08rem; }
+    .principles { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin-top:44px; }
+    .principle { background:var(--white); border:1px solid var(--line); padding:30px; min-height:255px; position:relative; }
+    .principle-top { display:flex; align-items:center; justify-content:space-between; }
+    .letter { font:500 3.5rem/1 "Trebuchet MS", sans-serif; color:var(--accent); }
+    .number { color:#777777; font-size:.75rem; letter-spacing:.12em; }
+    .principle h3 { font:500 1.7rem "Trebuchet MS", sans-serif; margin:22px 0 9px; }
+    .principle p { color:var(--muted); margin:0; max-width:420px; }
+    .micro { margin-top:20px; color:var(--ink); font-size:.83rem; font-weight:700; }
+    .prize { --accent:#007FFF; } .faith { --accent:#007FFF; }
+    .fitness { --accent:#ff2400; } .perseverance { --accent:#000000; }
+    .dark-section { background:#F0E68C; }
+    .path-layout { display:grid; grid-template-columns: .9fr 1.1fr; gap:70px; align-items:center; margin-top:38px; }
+    .path-copy p { color:var(--muted); }
+    .path-card { background:var(--navy); color:#FFFFFF; padding:34px; }
+    .path-labels { display:flex; justify-content:space-between; align-items:center; font-size:.78rem; color:rgba(255,255,255,.68); }
+    .path-labels strong { color:var(--gold); font-size:.9rem; }
+    .paths { position:relative; height:190px; margin:16px 0 20px; }
+    .paths svg { width:100%; height:100%; overflow:visible; }
+    .path-caption { color:rgba(255,255,255,.68); font-size:.86rem; margin:0; }
+    blockquote { margin:0; padding:0 0 0 25px; border-left:3px solid var(--gold); font:italic 1.55rem/1.45 "Trebuchet MS", sans-serif; max-width:720px; }
+    .quote-by { color:var(--muted); font: .8rem var(--sans); margin:18px 0 0 28px; }
+    .practice-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:38px; }
+    .practice { border-top:2px solid var(--gold); padding-top:17px; }
+    .practice b { display:block; margin-bottom:7px; }
+    .practice span { color:var(--muted); font-size:.9rem; }
+    .note { background:var(--white); border:1px solid var(--line); padding:25px 28px; margin-top:42px; color:var(--muted); font-size:.93rem; }
+    .note strong { color:var(--ink); }
+    .closing { background:var(--navy); color:#FFFFFF; text-align:center; padding:100px 0; }
+    .closing h2 { margin-left:auto; margin-right:auto; }
+    .closing p { color:rgba(255,255,255,.75); max-width:590px; margin:0 auto; }
+    footer { background:var(--navy); color:rgba(255,255,255,.55); border-top:1px solid rgba(255,255,255,.16); padding:22px 0; font-size:.78rem; }
+    footer .wrap { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    @media (max-width:720px) {
+      .nav-links { display:none; }
+      .hero-inner { padding:72px 0 85px; }
+      section { padding:70px 0; }
+      .principles { grid-template-columns:1fr; }
+      .path-layout { grid-template-columns:1fr; gap:28px; }
+      .practice-grid { grid-template-columns:1fr 1fr; row-gap:26px; }
+      .principle { min-height:unset; }
+    }
+    @media (max-width:420px) {
+      .wrap { width:min(100% - 32px, 1120px); }
+      .practice-grid { grid-template-columns:1fr; }
+      .hero-actions { align-items:flex-start; flex-direction:column; }
+    }
+  
+/* Rounded, raised gradient buttons */
+button, .button, a.button, .btn, [role="button"] {
+  border: 1px solid rgba(255,255,255,.42);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #35a0ff 0%, #007fff 52%, #0064cc 100%);
+  color: #fff;
+  padding: .78rem 1.35rem;
+  box-shadow: 0 5px 0 #004f9f, 0 9px 18px rgba(0, 80, 160, .22),
+              inset 0 1px 0 rgba(255,255,255,.35);
+  text-decoration: none;
+  transform: translateY(0);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  cursor: pointer;
+}
+button:hover, .button:hover, a.button:hover, .btn:hover, [role="button"]:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #004f9f, 0 12px 22px rgba(0, 80, 160, .25),
+              inset 0 1px 0 rgba(255,255,255,.4);
+}
+button:active, .button:active, a.button:active, .btn:active, [role="button"]:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #004f9f, 0 4px 10px rgba(0, 80, 160, .18),
+              inset 0 1px 0 rgba(255,255,255,.25);
+}
+button:focus-visible, .button:focus-visible, a.button:focus-visible, .btn:focus-visible, [role="button"]:focus-visible {
+  outline: 3px solid rgba(0,127,255,.35);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .button, a.button, .btn, [role="button"] { transition: none; }
+}
+
+
+/* Clean section surfaces: no khaki fills */
+section, .section, .content-section {
+  background-color: #FAFAFA;
+}
+section:nth-of-type(even), .section:nth-of-type(even), .content-section:nth-of-type(even) {
+  background-color: #FFFFFF;
+}
+
+/* Raised cards */
+.card, .principle-card, .feature-card, .prompt-card, .path-card {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F8F8F8 100%);
+  border: 1px solid rgba(0, 127, 255, .12);
+  border-radius: 18px;
+  box-shadow: 0 7px 18px rgba(0, 0, 0, .09),
+              0 2px 5px rgba(0, 0, 0, .045),
+              inset 0 1px 0 rgba(255, 255, 255, .95);
+  transform: translateY(0);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover, .principle-card:hover, .feature-card:hover,
+.prompt-card:hover, .path-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .12),
+              0 3px 8px rgba(0, 0, 0, .05),
+              inset 0 1px 0 rgba(255, 255, 255, .98);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card, .principle-card, .feature-card, .prompt-card, .path-card {
+    transition: none;
+  }
+}
+
+
+/* Journey diagram: clear endpoints, visible route markers and callouts */
+.dark-section { background: #FAFAFA !important; }
+.path-card {
+  background: linear-gradient(145deg, #FFFFFF, #F8F8F8) !important;
+  color: #000000 !important;
+  border: 1px solid rgba(0,127,255,.14);
+  border-radius: 22px;
+  padding: 28px !important;
+  box-shadow: 0 9px 22px rgba(0,0,0,.10), 0 2px 5px rgba(0,0,0,.04);
+}
+.paths { height: auto; margin: 0 0 12px; }
+.paths svg { display: block; width: 100%; height: auto; overflow: visible; }
+.endpoint-label {
+  fill: #007FFF;
+  font: 700 15px Calibri, sans-serif;
+  letter-spacing: .7px;
+}
+.route {
+  fill: none;
+  stroke: #007FFF;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.route-gold { stroke: #ff2400; stroke-width: 3.2; }
+.route-soft { opacity: .62; }
+.endpoint { fill: #007FFF; }
+.position-dot { fill: #ff2400; stroke: #007FFF; stroke-width: 3.5; }
+.callout-line { fill: none; stroke: #007FFF; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.callout-text {
+  fill: #000000;
+  font: 700 13px Calibri, sans-serif;
+}
+.path-caption { color: #555555 !important; font-size: .9rem; margin: 0; }
+@media (max-width: 600px) {
+  .path-card { padding: 16px !important; }
+  .callout-text { font-size: 12px; }
+}
+
+
+/* P cards in Azure; F cards in Black */
+.principle {
+  border: 1px solid rgba(0, 0, 0, .16) !important;
+  border-radius: 20px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .10),
+              0 1px 4px rgba(0, 0, 0, .045),
+              inset 0 1px 0 rgba(255, 255, 255, .22);
+  transform: translateY(0);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+/* Prize (P) and Perseverance (P): Azure with black text */
+.principle.prize,
+.principle.perseverance {
+  background: linear-gradient(145deg, #66B5FF 0%, #007FFF 100%) !important;
+  color: #000000 !important;
+}
+.principle.prize .letter,
+.principle.prize .number,
+.principle.prize h3,
+.principle.prize p,
+.principle.prize .micro,
+.principle.perseverance .letter,
+.principle.perseverance .number,
+.principle.perseverance h3,
+.principle.perseverance p,
+.principle.perseverance .micro {
+  color: #000000 !important;
+}
+/* Faith (F) and Fitness (F): Black with white text */
+.principle.faith,
+.principle.fitness {
+  background: linear-gradient(145deg, #303030 0%, #000000 100%) !important;
+  color: #FFFFFF !important;
+}
+.principle.faith .letter,
+.principle.faith .number,
+.principle.faith h3,
+.principle.faith p,
+.principle.faith .micro,
+.principle.fitness .letter,
+.principle.fitness .number,
+.principle.fitness h3,
+.principle.fitness p,
+.principle.fitness .micro {
+  color: #FFFFFF !important;
+}
+.principle:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .12),
+              0 2px 6px rgba(0, 0, 0, .055),
+              inset 0 1px 0 rgba(255, 255, 255, .24);
+}
+@media (prefers-reduced-motion: reduce) {
+  .principle { transition: none; }
+}
+
+.position-dot { fill: #FFFFFF; stroke: #007FFF; stroke-width: 3.5; }
+
+/* PFFP home logo and wordmark */
+.nav { gap: 24px; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.brand img {
+  display: block;
+  width: 54px;
+  height: 54px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  gap: 5px;
+}
+.brand-copy strong {
+  color: #FFFFFF;
+  font-family: "Google Sans", "Product Sans", Arial, sans-serif;
+  font-size: 1rem;
+  letter-spacing: .14em;
+}
+.brand-copy small {
+  color: rgba(255,255,255,.72);
+  font-family: Calibri, "Segoe UI", sans-serif;
+  font-size: .66rem;
+  letter-spacing: .02em;
+  font-weight: 400;
+}
+@media (max-width: 680px) {
+  .nav { align-items: flex-start; flex-wrap: wrap; }
+  .brand img { width: 46px; height: 46px; }
+  .brand-copy small { max-width: 180px; }
+  .nav-links { width: 100%; flex-wrap: wrap; gap: 12px 18px; }
+}
+
+/* Daily tracker */
+.nav-links .nav-tracker { color: #FFFFFF; border-bottom: 1px solid var(--gold); }
+section.tracker-section { background-color: #FFFFFF; }
+.tracker-layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; margin-top: 38px; align-items: start; }
+.tracker-card {
+  background: linear-gradient(145deg, #FFFFFF 0%, #F8F8F8 100%);
+  border: 1px solid rgba(0,127,255,.14);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 7px 18px rgba(0,0,0,.09), 0 2px 5px rgba(0,0,0,.045), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.tracker-side { display: grid; gap: 18px; }
+
+/* Secondary buttons for the tracker */
+.t-btn, .t-btn:hover, .t-btn:active {
+  background: #FFFFFF; color: #000000;
+  border: 1px solid rgba(0,0,0,.2);
+  box-shadow: 0 2px 0 rgba(0,0,0,.12);
+  padding: .5rem 1.05rem; font: 700 .85rem Calibri, "Segoe UI", sans-serif; filter: none;
+}
+.t-btn:hover { border-color: #007FFF; color: #007FFF; transform: translateY(-1px); }
+.t-btn:active { transform: translateY(1px); box-shadow: none; }
+.t-btn:disabled { cursor: default; }
+.t-btn:disabled:hover { transform: none; border-color: rgba(0,0,0,.2); color: #000000; }
+.t-icon, .t-icon:hover, .t-icon:active { width: 42px; height: 42px; padding: 0; font-size: 1.4rem; line-height: 1; }
+
+.t-datebar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.t-date { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.t-date strong { font: 500 1.4rem "Trebuchet MS", sans-serif; letter-spacing: -.02em; }
+.t-date input { font: .8rem Calibri, "Segoe UI", sans-serif; color: var(--muted); border: 0; background: transparent; text-align: center; }
+
+.t-score { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.t-score-num { font: 500 2.2rem/1 "Trebuchet MS", sans-serif; color: #007FFF; min-width: 3.2rem; }
+.t-bar { flex: 1; height: 10px; border-radius: 999px; background: rgba(0,0,0,.09); overflow: hidden; }
+.t-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #66B5FF, #007FFF); border-radius: 999px; transition: width .25s ease; }
+
+.t-checks { display: grid; gap: 10px; }
+.t-check { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #FFFFFF; cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.t-check:hover { border-color: #007FFF; }
+.t-check input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.t-check:has(input:focus-visible) { outline: 3px solid rgba(0,127,255,.35); outline-offset: 2px; }
+.t-box { flex: none; width: 30px; height: 30px; border-radius: 9px; border: 2px solid rgba(0,0,0,.28); display: grid; place-items: center; color: transparent; font-weight: 800; background: #FFFFFF; transition: all .15s ease; }
+.t-check-text { display: flex; flex-direction: column; line-height: 1.3; }
+.t-check-text b { font-size: 1rem; }
+.t-check-text small { color: var(--muted); font-size: .86rem; }
+.t-check:has(input:checked) { border-color: #007FFF; background: rgba(0,127,255,.07); }
+.t-check:has(input:checked) .t-box { background: #007FFF; border-color: #007FFF; color: #FFFFFF; }
+.t-check.fitness:has(input:checked) { border-color: #ff2400; background: rgba(255,36,0,.06); }
+.t-check.fitness:has(input:checked) .t-box { background: #ff2400; border-color: #ff2400; }
+
+.t-step-label { display: block; margin: 20px 0 6px; font-weight: 700; font-size: .85rem; }
+#t-step { width: 100%; padding: 11px 14px; border: 1px solid rgba(0,0,0,.2); border-radius: 12px; font: 1rem Calibri, "Segoe UI", sans-serif; background: #FFFFFF; color: #000000; }
+#t-step:focus { outline: 3px solid rgba(0,127,255,.3); border-color: #007FFF; }
+
+.t-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.t-stat { background: #000000; color: #FFFFFF; border-radius: 16px; padding: 16px 12px; text-align: center; box-shadow: 0 5px 14px rgba(0,0,0,.14); }
+.t-stat b { display: block; font: 500 2rem/1.1 "Trebuchet MS", sans-serif; color: #66B5FF; }
+.t-stat span { display: block; margin-top: 6px; font-size: .74rem; color: rgba(255,255,255,.72); line-height: 1.3; }
+
+.t-heat-title { font-weight: 700; font-size: .85rem; margin-bottom: 12px; }
+.t-heat { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.heat-cell, .heat-cell:hover, .heat-cell:active {
+  aspect-ratio: 1; width: 100%; padding: 0; border: 1px solid rgba(0,0,0,.08); border-radius: 8px;
+  box-shadow: none; filter: none; transform: none; background: #EDEDED;
+}
+.heat-cell:hover { border-color: #007FFF; }
+.heat-cell.h1, .heat-cell.h1:hover { background: #CCE5FF; }
+.heat-cell.h2, .heat-cell.h2:hover { background: #99CBFF; }
+.heat-cell.h3, .heat-cell.h3:hover { background: #4DA6FF; }
+.heat-cell.h4, .heat-cell.h4:hover { background: #007FFF; }
+.heat-cell.sel, .heat-cell.sel:hover { outline: 2px solid #000000; outline-offset: 1px; }
+.t-legend { display: flex; align-items: center; justify-content: flex-end; gap: 5px; margin-top: 12px; font-size: .72rem; color: var(--muted); }
+.t-legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid rgba(0,0,0,.08); }
+.t-legend .h0 { background: #EDEDED; } .t-legend .h1 { background: #CCE5FF; } .t-legend .h2 { background: #99CBFF; }
+.t-legend .h3 { background: #4DA6FF; } .t-legend .h4 { background: #007FFF; }
+.t-actions { display: flex; gap: 10px; justify-content: flex-end; }
+.t-privacy { margin: 22px 0 0; color: var(--muted); font-size: .82rem; }
+@media (max-width: 860px) { .tracker-layout { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .t-bar i, .t-check, .t-box { transition: none; } }
+
+.hero.compact .hero-inner { padding: 36px 0 72px; }
+.hero.compact h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); }
+</style>
+  <link rel="icon" type="image/png" href="./pffp_logo.png">
+</head>
+<body>
+  <header class="hero compact" id="top">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="brand" href="index.html" aria-label="PFFP home">
+          <img src="./pffp_logo.png" alt="PFFP checkerboard logo">
+          <span class="brand-copy">
+            <strong>PFFP</strong>
+            <small>Prize · Faith · Fitness · Perseverance</small>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html#principles">The four principles</a>
+          <a href="index.html#journey">The journey</a>
+          <a href="index.html#practice">Put it into practice</a>
+          <a href="tracker.html" class="nav-tracker" aria-current="page">Daily tracker</a>
+        </div>
+      </nav>
+      <div class="hero-inner">
+        <div class="eyebrow">Daily tracker</div>
+        <h1>Track your <em>attainment.</em></h1>
+        <p class="hero-copy">Check off each principle you honoured today. Small, honest entries add up to a visible journey.</p>
+        <div class="hero-actions">
+          <a class="text-link" href="index.html">← Back to PFFP</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="tracker-section" id="tracker">
+      <div class="wrap">
+
+
+        <div class="tracker-layout" style="margin-top:0">
+          <div class="tracker-card">
+            <div class="t-datebar">
+              <button type="button" class="t-btn t-icon" id="t-prev" aria-label="Previous day">‹</button>
+              <div class="t-date">
+                <strong id="t-date-label">Today</strong>
+                <input type="date" id="t-date-input" aria-label="Choose a date">
+              </div>
+              <button type="button" class="t-btn t-icon" id="t-next" aria-label="Next day">›</button>
+            </div>
+
+            <div class="t-score" aria-live="polite">
+              <span class="t-score-num" id="t-score-num">0/4</span>
+              <div class="t-bar" aria-hidden="true"><i id="t-bar-fill"></i></div>
+            </div>
+
+            <div class="t-checks" id="t-checks"></div>
+
+            <label class="t-step-label" for="t-step">The deliberate step I took</label>
+            <input type="text" id="t-step" maxlength="140" placeholder="One line is enough">
+          </div>
+
+          <div class="tracker-side">
+            <div class="t-stats">
+              <div class="t-stat"><b id="t-streak">0</b><span>day streak<br>(all four)</span></div>
+              <div class="t-stat"><b id="t-week">0%</b><span>attained,<br>last 7 days</span></div>
+              <div class="t-stat"><b id="t-full">0</b><span>full days<br>in total</span></div>
+            </div>
+
+            <div class="tracker-card">
+              <div class="t-heat-title">Last 28 days</div>
+              <div class="t-heat" id="t-heat" role="group" aria-label="Last 28 days. Select a day to view it."></div>
+              <div class="t-legend" aria-hidden="true">
+                <span>Fewer</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>More</span>
+              </div>
+            </div>
+
+            <div class="t-actions">
+              <button type="button" class="t-btn" id="t-export">Export data</button>
+              <button type="button" class="t-btn" id="t-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+        <p class="t-privacy">Saved only in this browser on this device. Nothing is sent anywhere.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap"><span>PFFP — Prize · Faith · Fitness · Perseverance</span><span>A personal philosophy for the journey.</span></div>
+  </footer>
+
+  <script>
+  (function () {
+    var STORE_KEY = 'pffp.tracker.v1';
+    var PILLARS = [
+      { id: 'prize',        letter: 'P', name: 'Prize',        q: 'I kept my destination clear today.' },
+      { id: 'faith',        letter: 'F', name: 'Faith',        q: 'I kept belief alive and stayed open to learning.' },
+      { id: 'fitness',      letter: 'F', name: 'Fitness',      q: 'I cared for my body, mind and relationships.' },
+      { id: 'perseverance', letter: 'P', name: 'Perseverance', q: 'I took one deliberate step towards my prize.' }
+    ];
+
+    var data = {};
+    try { data = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { data = {}; }
+    function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {} }
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function keyOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+    function parseKey(k) { var p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+    function today() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+    function count(k) {
+      var d = data[k]; if (!d) return 0;
+      return PILLARS.filter(function (p) { return d[p.id]; }).length;
+    }
+
+    var sel = keyOf(today());
+
+    var $ = function (id) { return document.getElementById(id); };
+    var checksEl = $('t-checks'), stepEl = $('t-step'), dateInput = $('t-date-input');
+
+    PILLARS.forEach(function (p) {
+      var label = document.createElement('label');
+      label.className = 't-check ' + p.id;
+      var input = document.createElement('input');
+      input.type = 'checkbox';
+      input.id = 't-' + p.id;
+      input.addEventListener('change', function () {
+        data[sel] = data[sel] || {};
+        data[sel][p.id] = input.checked;
+        save(); render();
+      });
+      var box = document.createElement('span'); box.className = 't-box'; box.setAttribute('aria-hidden', 'true'); box.textContent = '✓';
+      var text = document.createElement('span'); text.className = 't-check-text';
+      var name = document.createElement('b'); name.textContent = p.name;
+      var q = document.createElement('small'); q.textContent = p.q;
+      text.appendChild(name); text.appendChild(q);
+      label.appendChild(input); label.appendChild(box); label.appendChild(text);
+      checksEl.appendChild(label);
+    });
+
+    stepEl.addEventListener('input', function () {
+      data[sel] = data[sel] || {};
+      data[sel].step = stepEl.value;
+      save();
+    });
+
+    function go(k) {
+      var t = keyOf(today());
+      sel = k > t ? t : k;
+      render();
+    }
+    $('t-prev').addEventListener('click', function () { var d = parseKey(sel); d.setDate(d.getDate() - 1); go(keyOf(d)); });
+    $('t-next').addEventListener('click', function () { var d = parseKey(sel); d.setDate(d.getDate() + 1); go(keyOf(d)); });
+    dateInput.addEventListener('change', function () { if (dateInput.value) go(dateInput.value); });
+
+    var heatEl = $('t-heat');
+    function buildHeat() {
+      heatEl.textContent = '';
+      var start = today(); start.setDate(start.getDate() - 27);
+      for (var i = 0; i < 28; i++) {
+        var d = new Date(start); d.setDate(start.getDate() + i);
+        var k = keyOf(d), n = count(k);
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'heat-cell h' + n + (k === sel ? ' sel' : '');
+        b.title = d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) + ': ' + n + '/4';
+        b.setAttribute('aria-label', b.title);
+        b.setAttribute('aria-pressed', k === sel ? 'true' : 'false');
+        (function (kk) { b.addEventListener('click', function () { go(kk); }); })(k);
+        heatEl.appendChild(b);
+      }
+    }
+
+    function streak() {
+      var d = today();
+      if (count(keyOf(d)) < 4) d.setDate(d.getDate() - 1);
+      var n = 0;
+      while (count(keyOf(d)) === 4) { n++; d.setDate(d.getDate() - 1); }
+      return n;
+    }
+
+    function render() {
+      var t = keyOf(today());
+      var rec = data[sel] || {};
+      var n = count(sel);
+
+      PILLARS.forEach(function (p) { $('t-' + p.id).checked = !!rec[p.id]; });
+      if (document.activeElement !== stepEl) stepEl.value = rec.step || '';
+
+      $('t-date-label').textContent = sel === t
+        ? 'Today'
+        : parseKey(sel).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      dateInput.max = t;
+      dateInput.value = sel;
+      $('t-next').disabled = sel >= t;
+      $('t-next').style.opacity = sel >= t ? '.4' : '';
+
+      $('t-score-num').textContent = n + '/4';
+      $('t-bar-fill').style.width = (n * 25) + '%';
+
+      var sum = 0, d = today();
+      for (var i = 0; i < 7; i++) { sum += count(keyOf(d)); d.setDate(d.getDate() - 1); }
+      $('t-streak').textContent = streak();
+      $('t-week').textContent = Math.round(sum / 28 * 100) + '%';
+      $('t-full').textContent = Object.keys(data).filter(function (k) { return count(k) === 4; }).length;
+
+      buildHeat();
+    }
+
+    $('t-export').addEventListener('click', function () {
+      var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'pffp-tracker-' + keyOf(today()) + '.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+    $('t-reset').addEventListener('click', function () {
+      if (confirm('Erase all tracker entries from this browser? This cannot be undone.')) {
+        data = {}; save(); sel = keyOf(today()); render();
+      }
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
