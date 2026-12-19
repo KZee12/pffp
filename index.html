@@ -314,6 +314,25 @@ section:nth-of-type(even), .section:nth-of-type(even), .content-section:nth-of-t
 }
 @media (max-width: 420px) { .hero-orb { width: calc(100% - 32px); } }
 
+/* 3D journey diagram (journey3d.js). The SVG stays as a fallback. */
+.paths.is-3d > svg { display: none; }
+.paths3d { position: relative; width: 100%; aspect-ratio: 640 / 340; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.paths3d:active { cursor: grabbing; }
+.paths3d canvas { display: block; width: 100%; height: 100%; }
+.j3-tag { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+.j3-tag > div { display: flex; flex-direction: column; align-items: center; white-space: nowrap; }
+.j3-tag span { font: 700 13px Calibri, "Segoe UI", sans-serif; color: #000000; }
+.j3-up > div { transform: translate(-50%, -100%); }
+.j3-down > div { transform: translate(-50%, 0); flex-direction: column-reverse; }
+.j3-tag i { display: block; width: 0; height: var(--len, 26px); border-left: 1.5px dashed #007FFF; }
+.j3-end > div { transform: translate(-50%, -100%); }
+.j3-end-a > div { transform: translate(-18%, -100%); }
+.j3-end-b > div { transform: translate(-82%, -100%); }
+.j3-end span { font-size: 14px; letter-spacing: .7px; color: #007FFF; }
+.j3-hint { position: absolute; right: 8px; bottom: 6px; font: .72rem Calibri, "Segoe UI", sans-serif; letter-spacing: .06em; color: #8a8f94; transition: opacity .4s ease; pointer-events: none; }
+.j3-hint.gone { opacity: 0; }
+@media (max-width: 600px) { .paths3d { aspect-ratio: 1 / .85; } .j3-tag span { font-size: 12px; } .j3-end span { font-size: 12px; letter-spacing: .4px; } }
+
 </style>
   <link rel="icon" type="image/png" href="./pffp_logo.png">
 </head>
@@ -473,5 +492,6 @@ section:nth-of-type(even), .section:nth-of-type(even), .content-section:nth-of-t
     <div class="wrap"><span>PFFP — Prize · Faith · Fitness · Perseverance</span><span>A personal philosophy for the journey.</span></div>
   </footer>
 
+  <script type="module" src="./journey3d.js"></script>
 </body>
 </html>
