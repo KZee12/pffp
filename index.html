@@ -316,7 +316,7 @@ section:nth-of-type(even), .section:nth-of-type(even), .content-section:nth-of-t
 
 /* 3D journey diagram (journey3d.js). The SVG stays as a fallback. */
 .paths.is-3d > svg { display: none; }
-.paths3d { position: relative; width: 100%; aspect-ratio: 640 / 340; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.paths3d { position: relative; width: 100%; aspect-ratio: 640 / 372; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; overflow: hidden; }
 .paths3d:active { cursor: grabbing; }
 .paths3d canvas { display: block; width: 100%; height: 100%; }
 .j3-tag { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
@@ -329,9 +329,22 @@ section:nth-of-type(even), .section:nth-of-type(even), .content-section:nth-of-t
 .j3-end-a > div { transform: translate(-18%, -100%); }
 .j3-end-b > div { transform: translate(-82%, -100%); }
 .j3-end span { font-size: 14px; letter-spacing: .7px; color: #007FFF; }
-.j3-hint { position: absolute; right: 8px; bottom: 6px; font: .72rem Calibri, "Segoe UI", sans-serif; letter-spacing: .06em; color: #8a8f94; transition: opacity .4s ease; pointer-events: none; }
+.j3-hint { position: absolute; left: 50%; transform: translateX(-50%); bottom: 4px; white-space: nowrap; font: .72rem Calibri, "Segoe UI", sans-serif; letter-spacing: .06em; color: #8a8f94; transition: opacity .4s ease; pointer-events: none; }
 .j3-hint.gone { opacity: 0; }
-@media (max-width: 600px) { .paths3d { aspect-ratio: 1 / .85; } .j3-tag span { font-size: 12px; } .j3-end span { font-size: 12px; letter-spacing: .4px; } }
+@media (max-width: 600px) { .paths3d { aspect-ratio: 1 / .78; } .j3-choice, .j3-now, .j3-timelabel { display: none; } .j3-tag span { font-size: 12px; } .j3-end span { font-size: 12px; letter-spacing: .4px; } }
+
+/* Time controls and labels for the 3D journey */
+.j3-note > div { transform: translate(-50%, -50%); }
+.j3-note span { font: 700 11px Calibri, "Segoe UI", sans-serif; letter-spacing: .14em; color: #5b6b7b; }
+.j3-now span { color: #ff2400; background: #FFFFFF; border: 1px solid #ff2400; border-radius: 999px; padding: 1px 7px; font-size: 10px; letter-spacing: .1em; }
+.j3-below > div { transform: translate(-50%, 0); }
+.j3-choice span { color: #ff2400; font: italic 700 12px Calibri, "Segoe UI", sans-serif; letter-spacing: 0; }
+.j3-controls { display: flex; align-items: center; gap: 12px; margin: 10px 2px 0; }
+.j3-controls .j3-play { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; box-shadow: 0 3px 0 #004f9f, 0 6px 12px rgba(0,80,160,.2), inset 0 1px 0 rgba(255,255,255,.35); }
+.j3-ends { flex: none; font: 700 11px Calibri, "Segoe UI", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #5b6b7b; }
+.j3-range { flex: 1; min-width: 0; height: 28px; margin: 0; accent-color: #007FFF; cursor: pointer; }
+.j3-phase { margin-top: 6px; min-height: 1.4em; text-align: center; font: 700 .9rem Calibri, "Segoe UI", sans-serif; color: #000000; }
+@media (max-width: 420px) { .j3-controls { gap: 8px; } .j3-ends { letter-spacing: .06em; } }
 
 </style>
   <link rel="icon" type="image/png" href="./pffp_logo.png">
@@ -450,7 +463,7 @@ section:nth-of-type(even), .section:nth-of-type(even), .content-section:nth-of-t
                 <text x="486" y="88" class="callout-text">You might be here</text>
               </svg>
             </div>
-            <p class="path-caption">You may be at any point along the journey. Your next choice can move you towards the prize.</p>
+            <p class="path-caption">You may be at any point along the journey. Your next choice can move you towards the prize, and you can switch paths at any time.</p>
           </div>
         </div>
       </div>
